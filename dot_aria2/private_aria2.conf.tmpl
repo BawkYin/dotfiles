@@ -1,0 +1,35 @@
+# --- Basic Settings ---
+dir=/home/bawkyin/Downloads
+continue=true
+file-allocation=none
+
+max-overall-download-limit=102400K
+max-overall-upload-limit=102400K
+
+# --- HTTP/FTP/SFTP ---
+max-concurrent-downloads=5
+max-connection-per-server=16
+min-split-size=10M
+split=16
+disable-ipv6=false
+
+# --- BitTorrent ---
+bt-max-peers=55
+enable-dht=true
+enable-peer-exchange=true
+bt-seed-unverified=true
+bt-save-metadata=true
+seed-ratio=1.0
+
+# --- RPC Server (For Web UIs) ---
+# 只监听本机；密钥从 ~/.aria2/rpc-secret 读取（0600，不纳入仓库）
+enable-rpc=true
+rpc-allow-origin-all=true
+rpc-listen-all=false
+rpc-listen-port=6800
+rpc-secret={{ trim (output "cat" (joinPath .chezmoi.homeDir ".aria2" "rpc-secret")) }}
+
+# --- Session Saving ---
+save-session=/home/bawkyin/.aria2/aria2.session
+input-file=/home/bawkyin/.aria2/aria2.session
+save-session-interval=60
