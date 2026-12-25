@@ -1,0 +1,43 @@
+// niri 配置模块：自动启动项
+// 由 config.kdl 通过 include 加载
+
+// Add lines like this to spawn processes at startup.
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+// See the binds section below for more spawn examples.
+
+// This line starts waybar, a commonly used bar for Wayland compositors.
+// 启动Waybar
+spawn-at-startup "waybar"
+
+// 启动OSD服务（音量/亮度屏幕显示）
+spawn-at-startup "swayosd-server"
+
+// 启动权限管理
+spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+
+// 启动通知服务
+spawn-at-startup "mako"
+
+// 启动下载通知监听脚本
+// spawn-sh-at-startup "~/.config/mako/download-notify/watch.sh"
+
+// 启动下载服务
+spawn-at-startup "aria2c" "--daemon"
+
+// 启动输入法
+spawn-at-startup "fcitx5" "-d"
+
+// To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
+// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
+
+// 启动壁纸进程
+spawn-at-startup "awww-daemon" "--layer" "bottom"
+
+// 启动easyeffect
+spawn-at-startup "easyeffects"
+
+// 启动剪切板监听
+spawn-sh-at-startup "wl-paste -t text -w cliphist store"
+
+spawn-sh-at-startup "wl-paste -t image -w cliphist store"

@@ -1,0 +1,159 @@
+// niri 配置模块：窗口规则
+// 由 config.kdl 通过 include 加载
+
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+// Windows rules 可以独立调整各个窗口的表现行为
+// wiki: https://niri-wm.github.io/niri/Configuration:-Window-Rules
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Example: block out two password managers from screen capture.
+// (This example rule is commented out with a "/-" in front.)
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Use this instead if you want them visible on third-party screenshot tools.
+    // block-out-from "screencast"
+}
+
+// 将firefox设为全屏
+window-rule {
+    match app-id="^firefox$" title="^Mozilla Firefox$"
+
+    default-column-width { proportion 1.0; }
+    
+    open-floating false
+}
+
+/-window-rule {
+    match app-id="^SpaceIdle$" title="^SpaceIdle$"
+    open-floating true
+    default-column-width { proportion 0.75; }
+    default-window-height { proportion 0.75; }
+}
+
+// 将PrismLauncher的新实例窗口设为不悬浮的
+window-rule {
+    match app-id="^org.prismlauncher.PrismLauncher$" title="^新实例"
+    
+    open-floating false
+}
+
+// 将GTNH客户端窗口初始化为全屏
+window-rule {
+    match app-id="^com.gtnewhorizons.Lwjgl3ifyMinecraft$" title="^GT: New Horizons"
+    open-maximized true
+    open-floating false
+    opacity 1.0
+}
+
+// 悬浮的剪切板历史窗口
+window-rule {
+    match title="cliphist"
+    
+    open-floating true
+}
+
+// 悬浮的satty窗口
+window-rule {
+    // 只匹配截图窗口产生的satty
+    match title="^satty-screenshot$"
+
+    // 开启悬浮
+    open-floating true
+
+    // 设置宽度
+    default-column-width { proportion 0.6; }
+    // 设置高度
+    default-window-height { proportion 0.6; }
+}
+
+// Splayer的悬浮歌词
+window-rule {
+    match app-id="^splayer$" title="桌面歌词$"
+
+    open-floating true
+    default-floating-position x=0 y=0 relative-to="bottom"
+    open-focused false
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 140; }
+    min-width 1000
+    max-width 1000
+    min-height 140
+    max-height 140
+}
+
+// 悬浮壁纸选择终端
+window-rule {
+    match title="^wallpaper-picker$"
+
+    open-floating true
+
+    default-column-width { proportion 0.7; }
+    default-window-height{ proportion 0.9; }
+}
+
+// 悬浮颜文字选择窗口
+window-rule {
+    match title="^pick_kaomoji$"
+
+    open-floating true
+    default-column-width { proportion 0.3; }
+    default-window-height { proportion 0.3; }
+}
+
+// 悬浮翻译窗口
+window-rule {
+    match title="^translate-word$"
+
+    open-floating true
+    default-column-width { fixed 700; }
+    default-window-height { fixed 500; }
+}
+
+// 悬浮蓝牙选择终端
+window-rule{
+    match title="^bluetui$"
+
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+// Example: enable rounded corners for all windows.
+// (This example rule is commented out with a "/-" in front.)
+window-rule {
+    // 圆角
+    geometry-corner-radius 12
+
+    // 减掉圆角外的窗口内容
+    clip-to-geometry true
+
+    // 透明度
+    opacity 0.95
+
+    //禁止边框画到窗口后面
+    draw-border-with-background false
+}

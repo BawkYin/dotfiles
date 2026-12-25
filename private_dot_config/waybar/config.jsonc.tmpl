@@ -1,0 +1,99 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "margin-top": 6,
+    "margin-left": 6,
+    "margin-right": 6,
+    "modules-left": ["niri/workspaces", "niri/language"],
+    "modules-center": ["niri/window"],
+    "modules-right": ["custom/screenshot", "network", "bluetooth", "pulseaudio", "backlight","battery", "clock", "custom/power", "tray"],
+    "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "focused": "●",
+            "default": "○",
+            "empty": "○"
+        }
+    },
+    "niri/language": {
+        "format": "{short}",
+        "on-click": "niri msg action switch-keyboard-layout next"
+    },
+    "niri/window": {
+        "format": "  {}",
+        "max-length": 50
+    },
+    
+    "custom/screenshot":{
+        "format": "",
+        "tooltip": false,
+        "on-click": "~/.config/niri/screenshot.fish area",
+        "on-click-middle": "~/.config/niri/screenshot.fish full"
+
+    },
+    "bluetooth": {
+        "format": " {status}",
+        "format-disabled": " off",
+        "format-off": " off",
+        "format-on": " on",
+        "format-connected": " {num_connections}",
+        "format-no-controller": "",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "{{ .terminal }} -t bluetui -e bluetui"
+    },
+    "clock": {
+        "format": "  {:%H:%M}",
+        "format-alt": "  {:%Y-%m-%d}",
+        "tooltip-format": "{:%Y-%m-%d | %H:%M}",
+        "interval": 60
+    },
+    "custom/power": {
+        "format": "",
+        "on-click": "~/.config/niri/scripts/power-menu.sh",
+        "tooltip-format": "电源菜单"
+    },
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "  {ipaddr}",
+        "format-disconnected": "  Disconnected",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "on-click": "nm-connection-editor"
+    },
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "  Muted",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "swayosd-client --output-volume mute-toggle",
+        "on-click-right": "pavucontrol",
+        "on-scroll-up": "swayosd-client --output-volume +5",
+        "on-scroll-down": "swayosd-client --output-volume -5" 
+    },
+    "backlight":{
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": ["", ""],
+        "on-scroll-up": "swayosd-client --brightness +5 --device intel_backlight",
+        "on-scroll-down": "swayosd-client --brightness -5 --device intel_backlight",
+        "on-click": "~/.config/waybar/scripts/toggle-night-light.sh"
+    },
+    "battery": {
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{timeTo} {power}W"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 6
+    }
+}

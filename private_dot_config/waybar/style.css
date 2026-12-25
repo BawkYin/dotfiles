@@ -1,0 +1,132 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Hack Nerd Font", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+#custom-recording {
+    padding: 0 10px;
+    color: #a3be8c;
+}
+
+#custom-recording.recording {
+    color: #bf616a;
+}
+
+#custom-screenshot {
+    padding: 0 10px;
+    color: #b48ead;
+}
+
+window#waybar {
+    background-color: rgba(46, 52, 64, 0.85);
+    border-bottom: 2px solid #4c566a;
+    border-radius: 12px;
+    margin: 6px 6px 0 6px;
+    color: #eceff4;
+    transition-property: background-color;
+    transition-duration: 0.5s;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    background-color: transparent;
+    color: #4c566a;
+    border-radius: 8px;
+    min-width: 24px;
+}
+
+#workspaces button.focused {
+    background-color: #88c0d0;
+    color: #2e3440;
+}
+
+#workspaces button.urgent {
+    background-color: #bf616a;
+    color: #eceff4;
+}
+
+#language {
+    padding: 0 8px;
+    color: #88c0d0;
+}
+
+#window {
+    padding: 0 12px;
+    color: #d8dee9;
+}
+
+#clock {
+    padding: 0 10px;
+    color: #88c0d0;
+}
+
+#custom-power {
+    padding: 0 10px;
+    color: #bf616a;
+}
+
+#network {
+    padding: 0 10px;
+    color: #a3be8c;
+}
+
+#network.disconnected {
+    color: #bf616a;
+}
+
+#backlight {
+    padding: 0 10px;
+    color: #d08770;
+}
+
+#pulseaudio {
+    padding: 0 10px;
+    color: #ebcb8b;
+}
+
+#pulseaudio.muted {
+    color: #4c566a;
+}
+
+#battery {
+    padding: 0 10px;
+    color: #a3be8c;
+}
+
+#battery.warning {
+    color: #ebcb8b;
+}
+
+#battery.critical {
+    color: #bf616a;
+}
+
+#battery.charging {
+    color: #a3be8c;
+}
+
+#tray {
+    padding: 0 6px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #bf616a;
+}
+
+tooltip {
+    background: #2e3440;
+    border: 1px solid #4c566a;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #eceff4;
+}

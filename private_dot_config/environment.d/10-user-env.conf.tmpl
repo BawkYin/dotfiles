@@ -1,0 +1,24 @@
+# 桌面启动应用（systemd 用户会话）的统一环境变量
+
+# 确保桌面启动的应用（如 nvim.desktop）能找到 ~/.local/bin
+PATH=${PATH}:${HOME}/.local/bin
+
+# 编辑器（EDITOR 已由 /etc/environment 提供）
+VISUAL=nvim
+
+# Wayland 下 Qt 应用走原生模式，xcb 兜底
+QT_QPA_PLATFORM=wayland;xcb
+
+# XDG 目录显式声明（与系统默认一致，迁移时一目了然）
+XDG_CACHE_HOME=${HOME}/.cache
+XDG_CONFIG_HOME=${HOME}/.config
+XDG_DATA_HOME=${HOME}/.local/share
+XDG_STATE_HOME=${HOME}/.local/state
+
+# 常用应用
+BROWSER=firefox
+TERMINAL={{ .terminal }}
+PAGER=less
+
+# libvirt：virsh 默认连接 system（新版 libvirt 非 root 默认 session，VM/网络都在 system）
+LIBVIRT_DEFAULT_URI=qemu:///system

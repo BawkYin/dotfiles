@@ -1,0 +1,10 @@
+// niri 配置模块：其他杂项
+// 由 config.kdl 通过 include 加载
+
+// You can change the path where screenshots are saved.
+// A ~ at the front will be expanded to the home directory.
+// The path is formatted with strftime(3) to give you the screenshot date and time.
+// 这是屏幕截图的保存路径
+// 可以设置为null来不保存屏幕截图到硬盘
+// screenshot-path null
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"

@@ -1,0 +1,12 @@
+// niri 配置模块：动画
+// 由 config.kdl 通过 include 加载
+
+// 动画设置
+// wiki：https://niri-wm.github.io/niri/Configuration:-Animations
+animations {
+    // Uncomment to turn off all animations.
+    // off
+
+    // Slow down all animations by this factor. Values below 1 speed them up instead.
+    // slowdown 3.0
+}

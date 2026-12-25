@@ -1,0 +1,130 @@
+# Mako 通知守护进程配置
+# 主题: Nord (匹配 waybar/niri 配色)
+# 字体: JetBrainsMono Nerd Font
+
+# ----- 全局默认选项（同时是普通紧急度 Normal 的值）-----
+
+# 最大历史记录数
+max-history=10
+
+# 排序：按时间倒序（最新排最前）
+sort=-time
+
+# 左键单击：触发通知默认操作
+on-button-left=invoke-default-action
+
+# 右键单击：关闭当前通知
+on-button-right=dismiss
+
+# 中键单击：无操作
+on-button-middle=none
+
+# 触摸点击：关闭通知
+on-touch=dismiss
+
+# 背景色 #2e3440 (Nord 极深蓝黑) + EE (88% 不透明度)
+# 与 waybar 背景 #2e3440 一致（waybar 85% 透明度）
+background-color=#2e3440EE
+
+# 文字色 #eceff4 (Nord 雪白)
+text-color=#eceff4
+
+# 边框色 #88c0d0 (Nord 亮蓝)
+# 与 niri focus-ring 颜色 #7fc8ff 近似，也是 waybar clock/language 的蓝色
+border-color=#88c0d0
+
+border-size=2
+border-radius=10
+
+# 5 秒后消失
+default-timeout=5000
+
+# 格式：粗体标题 + 换行 + 正文
+format=<b>%s</b>\n%b
+
+# 左对齐
+text-alignment=left
+
+# 字体：JetBrainsMono Nerd Font 12px（waybar 用 13px）
+font=JetBrainsMono Nerd Font 12
+
+# 显示应用图标
+icons=1
+
+# 图标最大尺寸 48px
+max-icon-size=48
+
+# 图标位置左侧
+icon-location=left
+
+# 图标圆角 6px
+icon-border-radius=6
+
+# 启用 Pango 富文本标记
+markup=1
+
+# 允许通知操作按钮
+actions=1
+
+# 启用历史记录
+history=1
+
+# 按应用名分组，同应用多条通知折叠为一条带 (N) 计数
+group-by=app-name
+
+# 最大可见 6 条，超出进历史
+max-visible=6
+
+# 内边距 15px
+padding=15
+
+# 通知间距 10px
+margin=10
+
+# 通知区域与屏幕边缘距离 12px
+outer-margin=12
+
+# 跟随鼠标焦点所在显示器
+output=
+
+# overlay 层级，全屏之上也能显示
+layer=overlay
+
+# 屏幕右上角（不与顶部 waybar 冲突）
+anchor=top-right
+
+# 宽度 380px
+width=380
+
+include=~/.config/mako/NetworkManager/networkmanager
+# ----- 低紧急度 (urgency=low) -----
+# 场景：下载完成、后台任务结束、非关键系统提示
+# 仅覆盖与全局不同的选项（色、边框、超时）
+[urgency=low]
+
+    # 背景色 #3b4252 (Nord 面板灰)，比普通更暗融入背景
+    background-color=#3b4252EE
+
+    # 文字色 #d8dee9 (Nord 浅灰)，低对比度不抢眼
+    text-color=#d8dee9
+
+    # 边框色 #4c566a (Nord 中灰)，不吸引注意力
+    border-color=#4c566a
+
+    # 4 秒后自动消失（低紧急不用久留）
+    default-timeout=4000
+
+# ----- 高紧急度 (urgency=high) -----
+# 场景：电池极低 (<10%)、命令失败、安全警告
+# 红色醒目边框、永不过期必须手动关闭
+[urgency=high]
+
+    # 背景色与普通一致，仅覆盖边框和超时
+    border-color=#bf616a
+
+    # 边框 3px 更粗
+    border-size=3
+
+    # 超时 0：永不过期，必须手动关闭
+    default-timeout=0
+

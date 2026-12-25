@@ -1,0 +1,18 @@
+#!/usr/bin/env fish
+# 截图统一入口：niri 快捷键与 waybar 都调用本脚本。
+# 当前方案由 chezmoi 模板数据 screenshot 决定（来源：Ansible choices.yml）。
+switch "{{ .screenshot }}"
+    case grim-satty
+        switch $argv[1]
+            case area
+                grim -g $(slurp) - | satty --filename - --copy-command wl-copy --title satty-screenshot
+            case full
+                grim - | satty --filename - --copy-command wl-copy --title satty-screenshot
+            case '*'
+                echo "用法: screenshot.fish {area|full}" >&2
+                exit 1
+        end
+    case '*'
+        echo "未知的截图方案: {{ .screenshot }}" >&2
+        exit 1
+end

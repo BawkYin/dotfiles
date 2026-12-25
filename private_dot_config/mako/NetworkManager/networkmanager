@@ -1,0 +1,4 @@
+[app-name="NetworkManager Applet" summary="Connection Established"]
+#background-color=#FF000080
+default-timeout=2000
+ignore-timeout=1

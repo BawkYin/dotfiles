@@ -1,0 +1,34 @@
+#!/usr/bin/env fish
+# vim filetype=fish
+# 获取鼠标的划词，去除标点符号，去除换行符
+set RAW_TEXT ( wl-paste -p | string trim | string replace -r -a "[.:,?!'\"]+" "" | string replace -r -a "\n" " " )
+# 获得原始单词的小写列表，并去重
+set RAW_WORDS ( string split " " "$RAW_TEXT" | string lower | sort -u )
+
+# 设置单词变量
+set WORDS
+# 获得需要翻译的单词
+for i in $RAW_WORDS
+    set -l word "$i"
+    set -l word_length ( string length "$word" )
+
+    # 去除只有一个字符的单词
+    if test $word_length -le 1
+        continue
+    end
+
+    # 添加到列表
+    set WORDS $WORDS "$word"
+end
+
+# 获取需要翻译的单词数量
+set WORDS_NUMS ( count $WORDS )
+
+# 如果只有一个单词需要翻译则直接翻译
+if test $WORDS_NUMS -eq 1
+    {{ .terminal }} -t translate-word -e fish -c "sdcv -c -n '$WORDS[1]'; echo; read -n1 -p 'echo \"按任意键关闭...\"'"
+    exit
+end
+
+# 多单词进fzf的预览效果
+{{ .terminal }} -t translate-word -e fish -c "string split \" \" \"$WORDS\" | fzf --wrap=\"word\" --preview=\"sdcv -c -n {}\" --preview-window=\"right:80%\""

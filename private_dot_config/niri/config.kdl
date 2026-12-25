@@ -1,0 +1,17 @@
+// This config is in the KDL format: https://kdl.dev
+// "/-" comments out the following node.
+// Check the wiki for a full description of the configuration:
+// https://niri-wm.github.io/niri/Configuration:-Introduction
+
+// 模块化配置：各模块位于 conf.d/ 下，由本文件按顺序 include。
+// 修改对应模块文件即可；niri 不支持通配符 include，新增模块需在此加一行。
+
+include "conf.d/10-input.kdl"
+include "conf.d/20-output.kdl"
+include "conf.d/30-layout.kdl"
+include "conf.d/40-animations.kdl"
+include "conf.d/50-binds.kdl"
+include "conf.d/60-window-rules.kdl"
+include "conf.d/70-startup.kdl"
+include "conf.d/80-environment.kdl"
+include "conf.d/90-misc.kdl"

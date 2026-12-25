@@ -1,0 +1,7 @@
+# chezmoi 模板默认数据（与 Ansible 的 choices.yml 默认值保持一致）。
+# Ansible 会把当前 choices 写入 ~/.config/chezmoi/chezmoi.toml 的 [data] 覆盖这些默认值。
+
+terminal = "alacritty"
+file_manager = "nautilus"
+screenshot = "grim-satty"
+power_menu = "wlogout"

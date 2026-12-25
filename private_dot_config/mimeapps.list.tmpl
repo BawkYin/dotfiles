@@ -1,0 +1,25 @@
+[Added Associations]
+application/x-zerosize=nvim.desktop;
+application/x-bat=nvim.desktop;
+application/json=nvim.desktop;
+image/jpeg=imv.desktop;
+application/xml=nvim.desktop;
+image/png=imv.desktop;
+application/zip=org.gnome.Nautilus.desktop;
+
+x-scheme-handler/clash=clash-verge.desktop;
+x-scheme-handler/clash-verge=clash-verge.desktop;
+[Default Applications]
+inode/directory={{ if eq .file_manager "thunar" }}thunar.desktop{{ else }}org.gnome.Nautilus.desktop{{ end }}
+application/x-bat=nvim.desktop
+application/json=nvim.desktop
+image/jpeg=imv.desktop
+application/xml=nvim.desktop
+image/png=imv.desktop
+application/zip=org.gnome.Nautilus.desktop
+x-scheme-handler/spk=spark-store.desktop
+x-scheme-handler/apt=spark-store.desktop
+x-scheme-handler/clash=clash-verge.desktop;
+x-scheme-handler/clashmeta=flclash-url-handler.desktop
+x-scheme-handler/flclash=flclash-url-handler.desktop
+x-scheme-handler/clash-verge=clash-verge.desktop;
