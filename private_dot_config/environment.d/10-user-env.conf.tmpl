@@ -9,14 +9,11 @@ VISUAL=nvim
 # Wayland 下 Qt 应用走原生模式，xcb 兜底
 QT_QPA_PLATFORM=wayland;xcb
 
-# 语言环境（会话级；系统级 locale 由 Ansible 写 /etc/locale.conf）
-LANG=zh_CN.UTF-8
-LC_CTYPE=en_US.UTF-8
-
 # 输入法（fcitx5）
+# 注意：Wayland 下不要设置 GTK_IM_MODULE（GTK 应用走 Wayland 输入法前端）。
+# LANG/LC_CTYPE 放在 niri 的 environment 块：systemd 会用 /etc/locale.conf 覆盖 environment.d 里的 LANG。
 XMODIFIERS=@im=fcitx
 QT_IM_MODULE=fcitx
-GTK_IM_MODULE=fcitx
 
 # XDG 目录显式声明（与系统默认一致，迁移时一目了然）
 XDG_CACHE_HOME=${HOME}/.cache

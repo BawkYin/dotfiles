@@ -1,0 +1,10 @@
+// niri 配置模块：会话语言环境
+// 由 config.kdl 通过 include 加载
+//
+// LANG/LC_CTYPE 无法通过 environment.d 覆盖（systemd 会用 /etc/locale.conf 覆盖），
+// 因此保留在 niri 的 environment 块；输入法环境变量在 ~/.config/environment.d/10-user-env.conf。
+
+environment {
+    LANG "zh_CN.UTF-8"
+    LC_CTYPE "en_US.UTF-8"
+}
