@@ -1,0 +1,7 @@
+# GTK2 自定义（被 ~/.gtkrc-2.0 自动 include）
+# 字体与 GTK3/4 保持一致；中文回退宋体由 fontconfig 处理
+gtk-font-name="JetBrainsMono Nerd Font 11"
+gtk-xft-antialias=1
+gtk-xft-hinting=1
+gtk-xft-hintstyle="hintslight"
+gtk-xft-rgba="rgb"

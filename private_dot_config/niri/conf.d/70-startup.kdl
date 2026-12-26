@@ -6,6 +6,9 @@
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
+// 启动时应用 GTK/GNOME 深色主题、字体与光标设置，确保 Firefox、satty 等 GTK 应用一致
+spawn-sh-at-startup "dconf load /org/gnome/desktop/interface/ < ~/.config/niri/gtk-interface.dconf"
+
 // This line starts waybar, a commonly used bar for Wayland compositors.
 // 启动Waybar
 spawn-at-startup "waybar"
