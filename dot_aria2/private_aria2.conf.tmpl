@@ -22,12 +22,18 @@ bt-save-metadata=true
 seed-ratio=1.0
 
 # --- RPC Server (For Web UIs) ---
-# 只监听本机；密钥从 ~/.aria2/rpc-secret 读取（0600，不纳入仓库）
+{{ if .aria2_rpc }}
+# RPC 已开启；只监听本机，密钥从 ~/.aria2/rpc-secret 读取（0600，不纳入仓库）
 enable-rpc=true
 rpc-allow-origin-all=true
 rpc-listen-all=false
 rpc-listen-port=6800
 rpc-secret={{ trim (output "cat" (joinPath .chezmoi.homeDir ".aria2" "rpc-secret")) }}
+{{ else }}
+# RPC 默认关闭（choices.aria2_rpc=false）。
+# 开启时需先在目标机创建 ~/.aria2/rpc-secret（0600，内容为密钥，不纳入仓库）。
+enable-rpc=false
+{{ end }}
 
 # --- Session Saving ---
 save-session=/home/bawkyin/.aria2/aria2.session
