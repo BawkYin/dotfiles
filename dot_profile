@@ -1,0 +1,4 @@
+# Rust/Cargo（仅当文件存在时加载）
+if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi

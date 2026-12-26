@@ -1,11 +1,12 @@
 # kitty 配置（由 chezmoi 管理）
-# 与 alacritty 当前设置对齐：Nord 配色、JetBrainsMono Nerd Font、字号 12、透明度 0.95、fish 登录 shell
+# 与 alacritty 当前设置对齐：Nord 配色、JetBrainsMono Nerd Font、字号 12、透明度 0.95；
+# 交互 shell 由 chezmoi 数据 .shell 决定（与 Ansible choices.shell 同步）
 
 font_family      JetBrainsMono Nerd Font
 font_size        12.0
 
 background_opacity 0.95
-shell /usr/bin/fish -l
+shell /usr/bin/{{ .shell }} -l
 
 # Nord 配色
 foreground            #D8DEE9
