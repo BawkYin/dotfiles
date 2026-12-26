@@ -1,0 +1,14 @@
+// niri 配置模块：主渲染 GPU
+// 由 config.kdl 通过 include 加载
+//
+// choices.gpu=nvidia-hybrid 时显式把 Intel 核显固定为 niri 的主渲染设备，
+// 避免 niri 在混合显卡环境下选择 NVIDIA。NVIDIA 仍会作为次要 DRM 设备被枚举，
+// 外接显示器（接在 NVIDIA 上）和 prime-run 应用仍可使用它。
+//
+// 使用按 PCI 地址固定的 by-path 路径，避免 renderD 编号变化；
+// 换到 Intel PCI 地址不同的混合显卡机器时需要调整这个路径。
+{{ if eq .gpu "nvidia-hybrid" }}
+debug {
+    render-drm-device "/dev/dri/by-path/pci-0000:00:02.0-render"
+}
+{{ end }}

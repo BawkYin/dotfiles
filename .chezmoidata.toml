@@ -6,6 +6,7 @@ file_manager = "nautilus"
 screenshot = "grim-satty"
 power_menu = "wlogout"
 shell = "fish"
+gpu = "nvidia-hybrid"
 
 # aria2 RPC 默认关闭；开启时需提供本机 ~/.aria2/rpc-secret（0600，不纳入仓库）
 aria2_rpc = false
