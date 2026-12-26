@@ -11,6 +11,9 @@ x-scheme-handler/clash=clash-verge.desktop;
 x-scheme-handler/clash-verge=clash-verge.desktop;
 [Default Applications]
 inode/directory={{ if eq .file_manager "thunar" }}thunar.desktop{{ else }}org.gnome.Nautilus.desktop{{ end }}
+text/html={{ if eq .browser "chromium" }}chromium.desktop{{ else }}firefox.desktop{{ end }}
+x-scheme-handler/http={{ if eq .browser "chromium" }}chromium.desktop{{ else }}firefox.desktop{{ end }}
+x-scheme-handler/https={{ if eq .browser "chromium" }}chromium.desktop{{ else }}firefox.desktop{{ end }}
 application/x-bat=nvim.desktop
 application/json=nvim.desktop
 image/jpeg=imv.desktop
