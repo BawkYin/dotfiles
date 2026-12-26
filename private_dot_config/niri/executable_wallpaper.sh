@@ -1,5 +1,6 @@
 #!/bin/bash
 WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+mkdir -p "$WALLPAPER_DIR"
 
 case "$1" in
 random)
