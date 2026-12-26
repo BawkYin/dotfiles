@@ -11,8 +11,8 @@ VISUAL=nvim
 # 终端真彩色（由会话统一提供）
 COLORTERM=truecolor
 
-# GTK 后端首选 Wayland，fallback 到 X11
-GDK_BACKEND=wayland,x11
+# 不设置 GDK_BACKEND：niri 的 screencast portal 依赖默认后端选择，
+# 全局强制 GDK_BACKEND 会破坏 OBS/浏览器等屏幕捕获（GTK 应用默认使用 Wayland）。
 
 # Qt 后端首选 Wayland，xcb 兜底
 QT_QPA_PLATFORM=wayland;xcb
