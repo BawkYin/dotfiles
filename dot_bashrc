@@ -18,3 +18,8 @@ fi
 if command -v starship >/dev/null 2>&1; then
     eval "$(starship init bash)"
 fi
+
+# fzf（键绑定与补全；默认行为来自 environment.d）
+if command -v fzf >/dev/null 2>&1; then
+    eval "$(fzf --bash)"
+fi

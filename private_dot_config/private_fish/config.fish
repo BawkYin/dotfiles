@@ -1,81 +1,26 @@
 # 禁用欢迎语（默认会显示系统信息和帮助提示）
 set -g fish_greeting ""
 
-# TERM 由终端自身设置，不在 fish 中覆盖（避免切换终端时出错）
-set -gx COLORTERM truecolor
-
-# 语言环境（按需取消注释修改）
-# set -gx LANG zh_CN.UTF-8
-# set -gx LC_ALL zh_CN.UTF-8
+# 通用环境变量（TERM/COLORTERM/EDITOR/VISUAL/XDG/Wayland/PATH/fzf 默认值等）
+# 由 ~/.config/environment.d/ 统一提供，fish 与 bash 共用，不在 fish 中重复设置。
+# 语言环境（LANG/LC_CTYPE）在 niri 的 environment 块。
 
 # =============================================================================
-# 第三节：环境变量
+# PATH / CUDA
 # =============================================================================
-
-# 默认编辑器
-set -gx EDITOR nvim
-set -gx VISUAL nvim
-
-# 默认浏览器（按需修改）
-# set -gx BROWSER firefox
-# set -gx BROWSER google-chrome-stable
-# set -gx BROWSER chromium
-
-# XDG 基础目录规范
-set -gx XDG_CONFIG_HOME $HOME/.config
-set -gx XDG_DATA_HOME $HOME/.local/share
-set -gx XDG_CACHE_HOME $HOME/.cache
-set -gx XDG_STATE_HOME $HOME/.local/state
-
-# ------------------------------------------------------------------
-# Wayland 相关（Niri 是 Wayland 合成器）
-# ------------------------------------------------------------------
-
-# 明确声明 Wayland 会话类型
-set -gx XDG_SESSION_TYPE wayland
-
-# GTK 后端首选 Wayland，fallback 到 X11
-set -gx GDK_BACKEND wayland,x11
-
-# Qt 后端首选 Wayland
-set -gx QT_QPA_PLATFORM "wayland;xcb"
-
-# SDL2 后端
-set -gx SDL_VIDEO_DRIVER wayland
-
-# Clutter 后端
-set -gx CLUTTER_BACKEND wayland
-
-# Java 无需非父子窗口重定位（Wayland 兼容）
-set -gx _JAVA_AWT_WM_NONREPARENTING 1
-
-# Electron 应用在 Wayland 下的原生渲染（Ozone）
-set -gx ELECTRON_OZONE_PLATFORM_HINT auto
-
-# Niri IPC 套接字路径（如使用 niri-msg 等工具）
-# set -gx NIRI_SOCKET /tmp/niri.socket
-
-# =============================================================================
-# 第四节：PATH 管理
-# =============================================================================
-
-# 用户本地二进制目录
-fish_add_path $HOME/.local/bin
-
-# Rust/Cargo（如已安装 rustup）
-fish_add_path $HOME/.cargo/bin
-
-if test -d /opt/cuda/
-    fish_add_path /opt/cuda/bin/
-    set -gx LD_LIBRARY_PATH /opt/cuda/lib64/ $LD_LIBRARY_PATH
-end
+# 用户目录（~/.local/bin、~/.cargo/bin、/opt/cuda/bin）已由 environment.d 提供。
 # 其他常用目录（按需取消注释）
 # fish_add_path $HOME/go/bin
 # fish_add_path $HOME/.bun/bin
 # fish_add_path $HOME/.deno/bin
 
+# CUDA 的 LD_LIBRARY_PATH 暂不放入公共环境，仅 fish 设置
+if test -d /opt/cuda/
+    set -gx LD_LIBRARY_PATH /opt/cuda/lib64/ $LD_LIBRARY_PATH
+end
+
 # =============================================================================
-# 第五节：历史记录设置
+# 第三节：历史记录设置
 # =============================================================================
 
 # 最大历史条目数
@@ -88,7 +33,7 @@ set -g fish_history_merge dedup
 set -g fish_history_ignore_space 1
 
 # =============================================================================
-# 第六节：交互式配置（仅在交互终端中生效）
+# 第四节：交互式配置（仅在交互终端中生效）
 # =============================================================================
 
 if status is-interactive
@@ -155,9 +100,7 @@ if status is-interactive
 
     # 仅在安装了 fzf 时才加载
     if type -q fzf
-        set -gx FZF_DEFAULT_COMMAND 'rg --files --hidden --follow --glob "!.git/*"'
-        set -gx FZF_DEFAULT_OPTS '--height 40% --layout=reverse --border --preview-window=right:50%'
-        set -gx FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
+        # 默认命令与选项来自 environment.d
         fzf --fish | source
     end
 

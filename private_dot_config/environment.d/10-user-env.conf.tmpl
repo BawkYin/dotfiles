@@ -1,13 +1,31 @@
 # 桌面启动应用（systemd 用户会话）的统一环境变量
+# fish、bash 及桌面启动的应用都继承这里；shell 配置不再重复设置这些变量。
 
-# 确保桌面启动的应用（如 nvim.desktop）能找到 ~/.local/bin
-PATH=${PATH}:${HOME}/.local/bin
+# 用户目录与工具链路径（两个 shell 共用）
+PATH=${HOME}/.cargo/bin:${HOME}/.local/bin:/opt/cuda/bin:${PATH}
 
 # 编辑器（EDITOR 已由 /etc/environment 提供）
 VISUAL=nvim
 
-# Wayland 下 Qt 应用走原生模式，xcb 兜底
+# --- Wayland / 应用兼容环境 ---
+# 终端真彩色（由会话统一提供）
+COLORTERM=truecolor
+
+# GTK 后端首选 Wayland，fallback 到 X11
+GDK_BACKEND=wayland,x11
+
+# Qt 后端首选 Wayland，xcb 兜底
 QT_QPA_PLATFORM=wayland;xcb
+
+# SDL2 / Clutter 后端
+SDL_VIDEO_DRIVER=wayland
+CLUTTER_BACKEND=wayland
+
+# Java 无需非父子窗口重定位（Wayland 兼容）
+_JAVA_AWT_WM_NONREPARENTING=1
+
+# Electron 应用在 Wayland 下的原生渲染（Ozone）
+ELECTRON_OZONE_PLATFORM_HINT=auto
 
 # 输入法（fcitx5）
 # 注意：Wayland 下不要设置 GTK_IM_MODULE（GTK 应用走 Wayland 输入法前端）。
@@ -25,6 +43,11 @@ XDG_STATE_HOME=${HOME}/.local/state
 BROWSER=firefox
 TERMINAL={{ .terminal }}
 PAGER=less
+
+# fzf 默认行为（fish 与 bash 共用；交互键绑定由各自的 rc 初始化）
+FZF_DEFAULT_COMMAND='rg --files --hidden --follow --glob "!.git/*"'
+FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border --preview-window=right:50%'
+FZF_CTRL_T_COMMAND=${FZF_DEFAULT_COMMAND}
 
 # libvirt：virsh 默认连接 system（新版 libvirt 非 root 默认 session，VM/网络都在 system）
 LIBVIRT_DEFAULT_URI=qemu:///system
