@@ -1,4 +1,4 @@
-{{ if eq .chezmoi.hostname "BawkYinArch" }}// niri 配置模块：显示器输出设置
+{{ if eq .niri_output_profile "bawkyin-laptop" }}// niri 配置模块：显示器输出设置
 // 由 config.kdl 通过 include 加载
 
 // You can configure outputs by their name, which you can find
@@ -48,5 +48,5 @@ output "eDP-2" {
     transform "normal"
 }
 {{ else }}
-// 未配置的主机：不写死 output，交由 niri 自动配置。
+// 未配置输出 profile（包括 vm）：不写死 output，交由 niri 自动配置。
 {{ end }}
