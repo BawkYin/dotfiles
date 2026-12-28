@@ -1,0 +1,13 @@
+# FeelUOwn 配置文件
+# 该文件为 Python 脚本，在启动时由 feeluown 执行。
+# 可用变量：config（配置对象）、app（应用实例）
+
+# 23333 被 Wine 占用，故改用其他端口
+# RPC_PORT: 守护进程 RPC 端口（fuo 命令行客户端连接此端口）
+config.RPC_PORT = 23340
+# PUBSUB_PORT: 发布订阅端口
+config.PUBSUB_PORT = 23341
+# WEB_PORT: Web 界面端口
+config.WEB_PORT = 23342
+# MCP_PORT: MCP 服务端口
+config.MCP_PORT = 23343
