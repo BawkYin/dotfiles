@@ -5,7 +5,7 @@ terminal = "alacritty"
 file_manager = "nautilus"
 browser = "firefox"
 screenshot = "grim-satty"
-power_menu = "wlogout"
+power_menu = "nwg-bar"
 shell = "fish"
 niri_output_profile = "bawkyin-laptop"
 

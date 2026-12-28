@@ -1,0 +1,32 @@
+[
+  {
+    "label": "锁定",
+    "exec": "swaylock",
+    "icon": "/usr/share/nwg-bar/images/system-lock-screen.svg"
+  },
+  {
+    "label": "注销",
+    "exec": "niri msg action quit",
+    "icon": "/usr/share/nwg-bar/images/system-log-out.svg"
+  },
+  {
+    "label": "睡眠",
+    "exec": "systemctl suspend",
+    "icon": "/usr/share/nwg-bar/images/system-suspend.svg"
+  },
+  {
+    "label": "休眠",
+    "exec": "systemctl hibernate",
+    "icon": "/usr/share/nwg-bar/images/system-hibernate.svg"
+  },
+  {
+    "label": "重启",
+    "exec": "systemctl reboot",
+    "icon": "/usr/share/nwg-bar/images/system-reboot.svg"
+  },
+  {
+    "label": "关机",
+    "exec": "systemctl poweroff",
+    "icon": "/usr/share/nwg-bar/images/system-shutdown.svg"
+  }
+]

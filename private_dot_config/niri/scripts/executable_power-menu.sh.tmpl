@@ -4,6 +4,9 @@
 set -euo pipefail
 
 case "{{ .power_menu }}" in
+    nwg-bar)
+        exec nwg-bar -i 56
+        ;;
     wlogout)
         exec wlogout -b 3
         ;;
