@@ -2,11 +2,11 @@
 <actions>
 <action>
 	<icon>utilities-terminal</icon>
-	<name>Open Terminal Here</name>
+	<name>在此打开终端</name>
 	<submenu></submenu>
 	<unique-id>1798401409771647-1</unique-id>
 	<command>exo-open --working-directory %f --launch TerminalEmulator</command>
-	<description>Example for a custom action</description>
+	<description>在当前目录打开终端</description>
 	<range></range>
 	<patterns>*</patterns>
 	<startup-notify/>

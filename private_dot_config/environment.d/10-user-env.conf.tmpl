@@ -33,6 +33,10 @@ ELECTRON_OZONE_PLATFORM_HINT=auto
 XMODIFIERS=@im=fcitx
 QT_IM_MODULE=fcitx
 
+# 界面消息语言：systemd 用户环境里的 LANG 来自 /etc/locale.conf（en_US.UTF-8），
+# 用 LANGUAGE 覆盖 gettext 消息语言，确保 D-Bus/systemd 激活的 Thunar 等应用也是中文。
+LANGUAGE=zh_CN:zh
+
 # XDG 目录显式声明（与系统默认一致，迁移时一目了然）
 XDG_CACHE_HOME=${HOME}/.cache
 XDG_CONFIG_HOME=${HOME}/.config
