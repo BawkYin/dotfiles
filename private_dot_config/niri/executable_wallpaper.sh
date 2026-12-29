@@ -9,7 +9,10 @@ random)
     ;;
 select)
     selected=$(find "$WALLPAPER_DIR" -type f,l \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) |
-        sort | fzf --preview 'chafa {}' --preview-window=up:70%)
+        sort | fzf \
+            --height=100% \
+            --preview 'chafa --size=${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} --scale=max {}' \
+            --preview-window=up:80%,border-none)
     [[ -n "$selected" ]] && awww img "$selected" --transition-type fade
     ;;
 *)
