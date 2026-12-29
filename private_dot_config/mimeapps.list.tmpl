@@ -1,25 +1,58 @@
+{{- $editor := "nvim.desktop" -}}
+{{- if eq .file_editor "vscode-bin" -}}
+{{- $editor = "com.microsoft.VSCode.desktop" -}}
+{{- end -}}
+{{- $archive := "org.gnome.Nautilus.desktop" -}}
+{{- if eq .file_manager "thunar" -}}
+{{- $archive = "engrampa.desktop" -}}
+{{- end -}}
 [Added Associations]
-application/x-zerosize=nvim.desktop;
-application/x-bat=nvim.desktop;
-application/json=nvim.desktop;
+application/x-zerosize={{ $editor }};
+application/x-bat={{ $editor }};
+application/json={{ $editor }};
 image/jpeg=imv.desktop;
-application/xml=nvim.desktop;
+application/xml={{ $editor }};
 image/png=imv.desktop;
-application/zip=org.gnome.Nautilus.desktop;
+application/zip={{ $archive }};
+application/x-zip={{ $archive }};
+application/x-zip-compressed={{ $archive }};
+application/x-tar={{ $archive }};
+application/x-gtar={{ $archive }};
+application/x-7z-compressed={{ $archive }};
+application/x-7z-compressed-tar={{ $archive }};
+application/x-rar={{ $archive }};
+application/x-rar-compressed={{ $archive }};
+application/x-bzip2={{ $archive }};
+application/x-xz={{ $archive }};
+application/x-gzip={{ $archive }};
+application/x-compressed-tar={{ $archive }};
 
 x-scheme-handler/clash=clash-verge.desktop;
 x-scheme-handler/clash-verge=clash-verge.desktop;
 [Default Applications]
+text/plain={{ $editor }}
 inode/directory={{ if eq .file_manager "thunar" }}thunar.desktop{{ else }}org.gnome.Nautilus.desktop{{ end }}
 text/html={{ if eq .browser "chromium" }}chromium.desktop{{ else }}firefox.desktop{{ end }}
 x-scheme-handler/http={{ if eq .browser "chromium" }}chromium.desktop{{ else }}firefox.desktop{{ end }}
 x-scheme-handler/https={{ if eq .browser "chromium" }}chromium.desktop{{ else }}firefox.desktop{{ end }}
-application/x-bat=nvim.desktop
-application/json=nvim.desktop
+application/x-bat={{ $editor }}
+application/json={{ $editor }}
 image/jpeg=imv.desktop
-application/xml=nvim.desktop
+application/xml={{ $editor }}
 image/png=imv.desktop
-application/zip=org.gnome.Nautilus.desktop
+application/zip={{ $archive }}
+application/x-zip={{ $archive }}
+application/x-zip-compressed={{ $archive }}
+application/x-tar={{ $archive }}
+application/x-gtar={{ $archive }}
+application/x-7z-compressed={{ $archive }}
+application/x-7z-compressed-tar={{ $archive }}
+application/x-rar={{ $archive }}
+application/x-rar-compressed={{ $archive }}
+application/x-bzip2={{ $archive }}
+application/x-xz={{ $archive }}
+application/x-gzip={{ $archive }}
+application/x-compressed-tar={{ $archive }}
 x-scheme-handler/spk=spark-store.desktop
 x-scheme-handler/apt=spark-store.desktop
 x-scheme-handler/clash=clash-verge.desktop;

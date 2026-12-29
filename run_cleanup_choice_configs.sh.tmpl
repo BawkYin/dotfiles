@@ -1,0 +1,9 @@
+#!/bin/sh
+# 清理未选中文件管理器/编辑器的 chezmoi 配置，避免两种配置同时存在。
+set -eu
+{{ if ne .file_manager "thunar" }}
+rm -f "$HOME/.config/xfce4/helpers.rc" "$HOME/.config/Thunar/uca.xml"
+{{ end }}
+{{ if ne .file_editor "nvim" }}
+rm -f "$HOME/.local/share/applications/nvim.desktop"
+{{ end }}

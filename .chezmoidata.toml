@@ -3,6 +3,7 @@
 
 terminal = "alacritty"
 file_manager = "nautilus"
+file_editor = "nvim"
 browser = "firefox"
 screenshot = "grim-satty"
 power_menu = "nwg-bar"

@@ -1,0 +1,7 @@
+{{- if ne .file_manager "thunar" }}
+.config/xfce4/helpers.rc
+.config/Thunar/uca.xml
+{{- end }}
+{{- if ne .file_editor "nvim" }}
+.local/share/applications/nvim.desktop
+{{- end }}
